@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>{{PAGE_TITLE}}</title>
+  <meta name="description" content="{{META_DESCRIPTION}}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Branding / Browser-Details -->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#1b3553">
+
+  <style>
+    :root {
+      --blue: #1b3553;
+      --blue-dark: #0d1726;
+      --beige: #f7df91;
+      --beige-dark: #e2c56a;
+      --bg: #f3f4f6;
+      --text: #111827;
+      --muted: #6b7280;
+      --radius-lg: 1.25rem;
+      --radius-md: 0.75rem;
+      --max-width: 1440px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+
+    .page-wrapper { min-height: 100vh; background: var(--bg); }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .section { padding: 3.5rem 0; }
+    .section--blue { background: var(--blue); color: #f9fafb; }
+    .section--beige { background: var(--beige); color: var(--blue); }
+    .section--white { background: #ffffff; color: var(--text); }
+
+    .section-header { text-align: center; margin-bottom: 2.5rem; }
+    .section-title {
+      font-size: clamp(1.9rem, 3vw, 2.4rem);
+      margin: 0 0 0.5rem;
+      letter-spacing: 0.01em;
+    }
+    .section-subtitle {
+      margin: 0;
+      color: var(--muted);
+      max-width: 640px;
+      margin-inline: auto;
+    }
+
+    /* Typo-Hierarchie */
+    h1, h2, h3 { font-weight: 700; }
+    h1 { font-size: clamp(2.2rem, 3.4vw, 3rem); line-height: 1.05; }
+    h2 { font-size: 1.9rem; line-height: 1.15; }
+    h3 { font-size: 1.25rem; line-height: 1.3; color: var(--blue-dark); }
+    p, li { max-width: 65ch; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.9rem 2.2rem;
+      border-radius: 999px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.98rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition:
+        transform 0.12s ease,
+        box-shadow 0.12s ease,
+        background 0.12s ease,
+        color 0.12s ease;
+      gap: 0.4rem;
+      white-space: nowrap;
+    }
+
+    .btn--primary {
+      background: var(--beige);
+      color: var(--blue);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+    }
+
+    .btn--primary:hover {
+      background: var(--beige-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
+    }
+
+    .btn--outline-light {
+      background: transparent;
+      color: #e5e7eb;
+      border: 1px solid rgba(243, 244, 246, 0.7);
+      box-shadow: none;
+    }
+
+    .btn--outline-light:hover {
+      background: rgba(15, 23, 42, 0.5);
+      color: #ffffff;
+    }
+
+    .btn--outline-blue {
+      background: transparent;
+      color: var(--blue);
+      border: 1px solid var(--blue);
+      box-shadow: none;
+    }
+
+    .btn--outline-blue:hover {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .btn-icon {
+      font-size: 1rem;
+      line-height: 1;
+      transition: transform 0.2s ease;
+    }
+
+    .btn:hover .btn-icon {
+      transform: translateX(4px);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--beige);
+      outline-offset: 2px;
+    }
+
+    /* Topbar */
+    .topbar {
+      background: var(--blue);
+      color: var(--beige);
+      padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.4);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .topbar-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .topbar-logo-mark {
+      height: 32px;
+      display: flex;
+      align-items: center;
+    }
+
+    .topbar-logo-text {
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+    }
+
+    .topbar-tagline {
+      font-size: 0.8rem;
+      color: #e5e7eb;
+      opacity: 0.8;
+    }
+
+    /* Hero */
+    .hero {
+      background:
+        radial-gradient(circle at top left, rgba(247, 223, 145, 0.25), transparent 55%),
+        linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 55%, #020617 100%);
+      color: #f9fafb;
+      padding: 3.2rem 0 3.4rem;
+    }
+
+    .hero-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 2.75rem;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.78rem;
+      color: var(--beige);
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-title {
+      margin: 0 0 0.8rem;
+    }
+
+    .hero-title span {
+      color: var(--beige);
+    }
+
+    .hero-text {
+      margin: 0 0 1.4rem;
+      color: #e5e7eb;
+      max-width: 34rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-size: 0.88rem;
+      color: #cbd5f5;
+      margin-top: 0.4rem;
+    }
+
+    .hero-meta-item strong {
+      display: block;
+      color: #ffffff;
+      font-size: 1rem;
+    }
+
+    .hero-visual {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.8);
+      background: #020617;
+      position: relative;
+      min-height: 260px;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-visual-badge {
+      position: absolute;
+      bottom: 1.25rem;
+      left: 1.25rem;
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      font-size: 0.78rem;
+      color: #e5e7eb;
+    }
+
+    /* Trust-Badge im Hero */
+    .hero-trust {
+      margin: 0.6rem 0 0;
+      font-size: 0.85rem;
+      color: #e5e7eb;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      opacity: 0.95;
+    }
+
+    .hero-trust span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    /* Scroll-Hinweis */
+    .hero-scroll-hint {
+      margin-top: 1.6rem;
+      font-size: 0.85rem;
+      color: #cbd5f5;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      opacity: 0.9;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(4px); }
+    }
+
+    .hero-scroll-hint span:last-child {
+      display: inline-block;
+      animation: bounce 1.5s infinite;
+    }
+
+    /* Subheadline */
+    .subheadline {
+      background: var(--beige);
+      color: var(--blue);
+      padding: 1.8rem 0;
+      text-align: center;
+    }
+
+    .subheadline-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .subheadline-title {
+      margin: 0 0 0.3rem;
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+
+    .subheadline-text {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    /* Split Sections */
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: stretch;
+    }
+
+    .split-image {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: #020617;
+      min-height: 260px;
+    }
+
+    .split-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .split-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .split-content h2 {
+      margin: 0 0 0.75rem;
+    }
+
+    .split-content p {
+      margin: 0 0 0.9rem;
+    }
+
+    .split-content ul {
+      margin: 0.5rem 0 1.4rem;
+      padding-left: 1.2rem;
+    }
+
+    .split-content li {
+      margin-bottom: 0.4rem;
+    }
+
+    .split--blue h2,
+    .split--blue p,
+    .split--blue li {
+      color: #f9fafb;
+    }
+
+    .split--reverse {
+      direction: rtl;
+    }
+
+    .split--reverse > * {
+      direction: ltr;
+    }
+
+    /* References */
+    .references-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .references-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .reference-card {
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.4rem;
+      background: rgba(15, 23, 42, 0.6);
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.5);
+      color: #e5e7eb;
+    }
+
+    .reference-title {
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      color: #f9fafb;
+    }
+
+    .reference-meta {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #9ca3af;
+      margin-bottom: 0.3rem;
+    }
+
+    .reference-text {
+      font-size: 0.95rem;
+    }
+
+    /* Pros & Cons */
+    .pros-cons-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .pros-cons-title {
+      text-align: center;
+      font-weight: 600;
+      margin-bottom: 1.6rem;
+      font-size: 1.3rem;
+    }
+
+    .pros-cons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .pros-cons-box {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #111827;
+      color: #f9fafb;
+      min-height: 220px;
+    }
+
+    .pros-cons-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.18;
+      filter: grayscale(20%);
+      pointer-events: none;
+    }
+
+    .pros-cons-content {
+      position: relative;
+      padding: 1.6rem 1.5rem 1.5rem;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.3));
+    }
+
+    .pros-cons-content h3 {
+      margin: 0 0 0.6rem;
+      font-size: 1.1rem;
+    }
+
+    .pros-cons-content ul {
+      margin: 0;
+      padding-left: 1.1rem;
+      font-size: 0.95rem;
+    }
+
+    .pros-cons-content li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* Next steps */
+    .next-steps-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      text-align: center;
+    }
+
+    .next-steps-title {
+      margin: 0 0 0.4rem;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #f9fafb;
+    }
+
+    .next-steps-text {
+      margin: 0;
+      color: #e5e7eb;
+    }
+
+    /* Final CTA */
+    .final-cta-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      text-align: center;
+    }
+
+    .final-cta-title {
+      margin: 0 0 0.6rem;
+      font-size: 1.6rem;
+      font-weight: 600;
+    }
+
+    .final-cta-text {
+      margin: 0 0 1.4rem;
+      color: var(--blue);
+    }
+
+    /* Contact */
+    .contact-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      text-align: center;
+    }
+
+    .contact-inner h2 {
+      margin-top: 0;
+      margin-bottom: 0.5rem;
+      font-size: 1.6rem;
+      color: var(--blue);
+    }
+
+    .contact-inner p {
+      margin-top: 0;
+      margin-bottom: 1.5rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    .footer {
+      background: #020617;
+      color: #9ca3af;
+      padding: 1.6rem 0 2rem;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    .footer a {
+      color: #e5e7eb;
+      text-decoration: none;
+    }
+
+    .footer a:hover { text-decoration: underline; }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-inner,
+      .split {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero {
+        padding-top: 2.6rem;
+      }
+
+      .split { gap: 1.8rem; }
+    }
+
+    @media (max-width: 640px) {
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn { width: 100%; justify-content: center; }
+
+      .hero-trust {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- LOGO-LEISTE -->
+  <header class="topbar" itemscope itemtype="https://schema.org/Organization">
+    <div class="container topbar-inner">
+      <div class="topbar-logo">
+        <div class="topbar-logo-mark">{{LOGO_SVG_OR_IMG}}</div>
+        <div class="topbar-logo-text" itemprop="name">{{LOGO_TEXT}}</div>
+      </div>
+      <div class="topbar-tagline">{{LOGO_TAGLINE}}</div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="start">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-eyebrow">{{HERO_EYEBROW}}</div>
+        <h1 class="hero-title">
+          {{HERO_TITLE_LINE1}}<br>
+          <span>{{HERO_TITLE_LINE2}}</span>
+        </h1>
+        <p class="hero-text">{{HERO_TEXT}}</p>
+
+        <div class="hero-actions">
+          <!-- Haupt-CTA (starker Nutzen) -->
+          <a href="#kontakt" class="btn btn--primary"
+             data-cta-id="hero_main_cta"
+             aria-label="{{HERO_CTA1_ARIA_LABEL}}">
+            {{HERO_CTA1_LABEL}} <span class="btn-icon">→</span>
+          </a>
+
+          <!-- Sekundäre Aktion (z.B. Vorteile ansehen) -->
+          <a href="#vorteile" class="btn btn--outline-light"
+             data-cta-id="hero_secondary_cta"
+             aria-label="{{HERO_CTA2_ARIA_LABEL}}">
+            {{HERO_CTA2_LABEL}}
+          </a>
+        </div>
+
+        <!-- Trust-Badge -->
+        <p class="hero-trust">
+          <span>{{HERO_TRUST_ITEM_1}}</span>
+          <span>{{HERO_TRUST_ITEM_2}}</span>
+        </p>
+
+        <div class="hero-meta" aria-label="Wichtige Kennzahlen">
+          <div class="hero-meta-item">
+            <strong>{{HERO_META_1_VALUE}}</strong>
+            <span>{{HERO_META_1_LABEL}}</span>
+          </div>
+          <div class="hero-meta-item">
+            <strong>{{HERO_META_2_VALUE}}</strong>
+            <span>{{HERO_META_2_LABEL}}</span>
+          </div>
+          <div class="hero-meta-item">
+            <strong>{{HERO_META_3_VALUE}}</strong>
+            <span>{{HERO_META_3_LABEL}}</span>
+          </div>
+        </div>
+
+        <!-- Scroll-Hinweis -->
+        <div class="hero-scroll-hint">
+          <span>{{HERO_SCROLL_HINT_TEXT}}</span>
+          <span>↓</span>
+        </div>
+      </div>
+
+      <aside class="hero-visual" aria-label="{{HERO_IMAGE_ARIA_LABEL}}">
+        {{HERO_IMAGE_HTML}}
+        <div class="hero-visual-badge">{{HERO_IMAGE_BADGE_TEXT}}</div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SUBHEADLINE -->
+  <section class="subheadline" id="einleitung">
+    <div class="subheadline-inner">
+      <h2 class="subheadline-title">{{SUBHEADLINE_TITLE}}</h2>
+      <p class="subheadline-text">{{SUBHEADLINE_TEXT}}</p>
+    </div>
+  </section>
+
+  <!-- SECTION A: Vorteile / Nutzen -->
+  <section class="section section--blue" id="vorteile">
+    <div class="container">
+      <div class="split split--blue">
+        <div class="split-image" aria-label="{{SECTION_A_IMAGE_ARIA_LABEL}}">
+          {{SECTION_A_IMAGE_HTML}}
+        </div>
+        <div class="split-content">
+          <h2>{{SECTION_A_TITLE}}</h2>
+          <p>{{SECTION_A_TEXT}}</p>
+          <ul>
+            {{SECTION_A_LIST_HTML}}
+          </ul>
+          <!-- Progressiver CTA: Vorteile sichern / nutzen -->
+          <a href="#kontakt" class="btn btn--primary"
+             data-cta-id="section_a_cta">
+            {{SECTION_A_CTA_LABEL}} <span class="btn-icon">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION B: Ablauf / Prozess -->
+  <section class="section section--beige" id="ablauf">
+    <div class="container">
+      <div class="split split--reverse">
+        <div class="split-image" aria-label="{{SECTION_B_IMAGE_ARIA_LABEL}}">
+          {{SECTION_B_IMAGE_HTML}}
+        </div>
+        <div class="split-content">
+          <h2>{{SECTION_B_TITLE}}</h2>
+          <p>{{SECTION_B_TEXT}}</p>
+          <ul>
+            {{SECTION_B_LIST_HTML}}
+          </ul>
+          <!-- Progressiver CTA: Planungsgespräch / Ablauf starten -->
+          <a href="#kontakt" class="btn btn--outline-blue"
+             data-cta-id="section_b_cta">
+            {{SECTION_B_CTA_LABEL}}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REFERENZEN -->
+  <section class="section section--blue" id="referenzen">
+    <div class="references-inner">
+      <div class="section-header">
+        <h2 class="section-title" style="color:#f9fafb;">{{REFERENCES_TITLE}}</h2>
+        <p class="section-subtitle" style="color:#e5e7eb;">{{REFERENCES_SUBTITLE}}</p>
+      </div>
+      <div class="references-grid" aria-label="Kundenstimmen und Referenzen">
+        {{REFERENCES_ITEMS_HTML}}
+      </div>
+    </div>
+  </section>
+
+  <!-- PRO & CONTRA / Was Sie wissen sollten -->
+  <section class="section section--white" id="infos">
+    <div class="pros-cons-inner">
+      <div class="pros-cons-title">{{PROS_CONS_TITLE}}</div>
+      <div class="pros-cons-grid">
+        <article class="pros-cons-box" aria-label="{{PROS_ARIA_LABEL}}">
+          <div class="pros-cons-bg" style="background-image:url('{{PROS_BG_IMAGE_URL}}');"></div>
+          <div class="pros-cons-content">
+            <h3>{{PROS_TITLE}}</h3>
+            <ul>
+              {{PROS_LIST_HTML}}
+            </ul>
+          </div>
+        </article>
+        <article class="pros-cons-box" aria-label="{{CONS_ARIA_LABEL}}">
+          <div class="pros-cons-bg" style="background-image:url('{{CONS_BG_IMAGE_URL}}');"></div>
+          <div class="pros-cons-content">
+            <h3>{{CONS_TITLE}}</h3>
+            <ul>
+              {{CONS_LIST_HTML}}
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- NÄCHSTE SCHRITTE -->
+  <section class="section section--blue" id="naechste-schritte">
+    <div class="next-steps-inner">
+      <p class="next-steps-title">{{NEXT_STEPS_TITLE}}</p>
+      <p class="next-steps-text">{{NEXT_STEPS_TEXT}}</p>
+    </div>
+  </section>
+
+  <!-- FINALER CTA -->
+  <section class="section section--beige" id="abschluss">
+    <div class="final-cta-inner">
+      <h2 class="final-cta-title">{{FINAL_CTA_TITLE}}</h2>
+      <p class="final-cta-text">{{FINAL_CTA_TEXT}}</p>
+      <!-- Abschluss-CTA: z.B. Traumküche anfragen -->
+      <a href="#kontakt" class="btn btn--outline-blue"
+         data-cta-id="final_cta_button">
+        {{FINAL_CTA_BUTTON_LABEL}}
+      </a>
+    </div>
+  </section>
+
+  <!-- KONTAKT (PIPEDRIVE) -->
+  <section class="section section--white" id="kontakt">
+    <div class="contact-inner">
+      <h2>{{CONTACT_TITLE}}</h2>
+      <p>{{CONTACT_TEXT}}</p>
+      {{PIPEDRIVE_EMBED_HTML}}
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    {{FOOTER_TEXT}}
+  </footer>
+
+</div>
+</body>
+</html>
